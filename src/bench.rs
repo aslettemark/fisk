@@ -46,7 +46,10 @@ pub fn bench_movegen(depth: i32, use_iterator: bool, starting_board: Option<&str
         }
         let t2 = time::get_time();
         let total_ms = (t2 - t1).num_milliseconds();
-        println!("  {:<12} {:>12} nodes  {:>6}ms", "TOTAL", total_nodes, total_ms);
+        println!(
+            "  {:<12} {:>12} nodes  {:>6}ms",
+            "TOTAL", total_nodes, total_ms
+        );
     }
 }
 
@@ -65,11 +68,23 @@ fn bench_movegen_single(
 }
 
 const BENCH_POSITIONS: &[(&str, &str)] = &[
-    ("startpos", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
-    ("kiwipete", "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -"),
+    (
+        "startpos",
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    ),
+    (
+        "kiwipete",
+        "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -",
+    ),
     ("pos3", "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - -"),
-    ("pos5", "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8"),
-    ("pos6", "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10"),
+    (
+        "pos5",
+        "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
+    ),
+    (
+        "pos6",
+        "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+    ),
 ];
 
 pub fn bench_search(depth: i32, starting_board: Option<&str>) {
@@ -96,6 +111,9 @@ pub fn bench_search(depth: i32, starting_board: Option<&str>) {
         }
         let t2 = time::get_time();
         let total_ms = (t2 - t1).num_milliseconds();
-        println!("  {:<12} {:>12} nodes  {:>6}ms", "TOTAL", total_nodes, total_ms);
+        println!(
+            "  {:<12} {:>12} nodes  {:>6}ms",
+            "TOTAL", total_nodes, total_ms
+        );
     }
 }

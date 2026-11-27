@@ -179,19 +179,19 @@ impl PieceKind {
 impl Display for PieceKind {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            WhitePawn => write! {f, "♙"},
-            WhiteBishop => write! {f, "♗"},
-            WhiteKnight => write! {f, "♘"},
-            WhiteRook => write! {f, "♖"},
-            WhiteQueen => write! {f, "♕"},
-            WhiteKing => write! {f, "♔"},
-            BlackPawn => write! {f, "♟"},
-            BlackBishop => write! {f, "♝"},
-            BlackKnight => write! {f, "♞"},
-            BlackRook => write! {f, "♜"},
-            BlackQueen => write! {f, "♛"},
-            BlackKing => write! {f, "♚"},
-            EmptySquare => write! {f, " "},
+            WhitePawn => write!(f, "♙"),
+            WhiteBishop => write!(f, "♗"),
+            WhiteKnight => write!(f, "♘"),
+            WhiteRook => write!(f, "♖"),
+            WhiteQueen => write!(f, "♕"),
+            WhiteKing => write!(f, "♔"),
+            BlackPawn => write!(f, "♟"),
+            BlackBishop => write!(f, "♝"),
+            BlackKnight => write!(f, "♞"),
+            BlackRook => write!(f, "♜"),
+            BlackQueen => write!(f, "♛"),
+            BlackKing => write!(f, "♚"),
+            EmptySquare => write!(f, " "),
         }
     }
 }
@@ -377,24 +377,23 @@ impl Board {
         let black_occupancy = self.bitboard.black_coverage();
         let total_occupancy = white_occupancy | black_occupancy;
 
-        let king_pos;
-        let enemy_rooklike;
-        let enemy_knights;
-        let enemy_bishoplike;
-        let enemy_king;
-        if white {
-            king_pos = self.bitboard.white_king;
-            enemy_rooklike = self.bitboard.black_rooklike;
-            enemy_knights = self.bitboard.black_knights;
-            enemy_bishoplike = self.bitboard.black_bishoplike;
-            enemy_king = self.bitboard.black_king;
+        let (king_pos, enemy_rooklike, enemy_knights, enemy_bishoplike, enemy_king) = if white {
+            (
+                self.bitboard.white_king,
+                self.bitboard.black_rooklike,
+                self.bitboard.black_knights,
+                self.bitboard.black_bishoplike,
+                self.bitboard.black_king,
+            )
         } else {
-            king_pos = self.bitboard.black_king;
-            enemy_rooklike = self.bitboard.white_rooklike;
-            enemy_knights = self.bitboard.white_knights;
-            enemy_bishoplike = self.bitboard.white_bishoplike;
-            enemy_king = self.bitboard.white_king;
-        }
+            (
+                self.bitboard.black_king,
+                self.bitboard.white_rooklike,
+                self.bitboard.white_knights,
+                self.bitboard.white_bishoplike,
+                self.bitboard.white_king,
+            )
+        };
 
         if is_attacked_by_knight(king_pos, enemy_knights) {
             return true;
@@ -414,11 +413,7 @@ impl Board {
             return true;
         }
 
-        if is_attacked_by_king(king_pos, enemy_king) {
-            return true;
-        }
-
-        false
+        is_attacked_by_king(king_pos, enemy_king)
     }
 
     pub fn is_square_attacked_by_white(&self, position: u64) -> bool {

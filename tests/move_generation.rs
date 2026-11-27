@@ -195,9 +195,10 @@ fn black_pawn_en_passant_capture() {
             }
 
             // At least one successor removed the white pawn
-            assert!(s11
-                .iter()
-                .any(|board| board.bitboard.white_pawns.popcnt() == 0));
+            assert!(
+                s11.iter()
+                    .any(|board| board.bitboard.white_pawns.popcnt() == 0)
+            );
 
             assert_eq!(s11.len(), 5 + 2); // 5 king moves and 2 pawn moves
         }

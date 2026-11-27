@@ -1,6 +1,6 @@
 use crate::board::Board;
 use crate::board::PieceKind::*;
-use crate::constants::{pos_to_file_index, TZCNT_U64_ZEROS};
+use crate::constants::{TZCNT_U64_ZEROS, pos_to_file_index};
 use crate::move_representation::Move;
 use crate::movegen_movelist::*;
 

@@ -151,7 +151,7 @@ fn init_perft_configs() -> HashMap<&'static str, PerftConfig> {
 
 fn print_perft_configs() {
     println!("The following perft configs are available:");
-    for (key, _) in PERFT_CONFIGS.iter() {
+    for key in PERFT_CONFIGS.keys() {
         println!("\t{}", key);
     }
 }

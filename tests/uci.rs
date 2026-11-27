@@ -43,7 +43,9 @@ fn engine_interprets_promotion() {
 
 #[test]
 fn engine_promotes_uci() {
-    uci_test(&mut UciState::new(),
-    &"position startpos moves e2e3 b8c6 b1c3 e7e5 g1f3 g8f6 f1b5 d7d6 d2d3 c8d7 b5c4 f8e7 e1g1 e8g8 f3g5 h7h6 c4f7 f8f7 g5f7 g8f7 f2f4 e5f4 f1f4 f7g8 e3e4 c6e5 d3d4 e5g6 f4f2 f6g4 f2f3 g6h4 f3g3 h6h5 d1d3 d8f8 c1e3 g4e3 d3e3 f8f6 c3d5 f6f7 e3b3 d7e6 b3b7 a8f8 d5e7 f7e7 b7a7 e7f6 d4d5 e6g4 g3b3 g4e2 b3b8 f6f1 a1f1 e2f1 b8f8 g8f8 g1f1 h4g6 a7c7 g6e5 c7d6 f8f7 d6e5 g7g6 d5d6 g6g5 d6d7 g5g4\ngo\n",
-    "bestmove d7d8q\n");
+    uci_test(
+        &mut UciState::new(),
+        &"position startpos moves e2e3 b8c6 b1c3 e7e5 g1f3 g8f6 f1b5 d7d6 d2d3 c8d7 b5c4 f8e7 e1g1 e8g8 f3g5 h7h6 c4f7 f8f7 g5f7 g8f7 f2f4 e5f4 f1f4 f7g8 e3e4 c6e5 d3d4 e5g6 f4f2 f6g4 f2f3 g6h4 f3g3 h6h5 d1d3 d8f8 c1e3 g4e3 d3e3 f8f6 c3d5 f6f7 e3b3 d7e6 b3b7 a8f8 d5e7 f7e7 b7a7 e7f6 d4d5 e6g4 g3b3 g4e2 b3b8 f6f1 a1f1 e2f1 b8f8 g8f8 g1f1 h4g6 a7c7 g6e5 c7d6 f8f7 d6e5 g7g6 d5d6 g6g5 d6d7 g5g4\ngo\n",
+        "bestmove d7d8q\n",
+    );
 }

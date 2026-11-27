@@ -74,8 +74,8 @@ fn generate_king_attacks() -> [[u64; 8]; 64] {
 fn generate_king_attack_mask() -> [u64; 64] {
     let mut masks = [0u64; 64];
     for i in 0..64 {
-        for j in 0..8 {
-            masks[i] |= KING_ATTACK[i][j];
+        for &attack in &KING_ATTACK[i] {
+            masks[i] |= attack;
         }
     }
     masks
@@ -127,8 +127,8 @@ fn generate_rank_attacks() -> [u64; 64] {
 fn generate_knight_attack_mask() -> [u64; 64] {
     let mut masks = [0u64; 64];
     for i in 0..64 {
-        for j in 0..8 {
-            masks[i] |= KNIGHT_ATTACK_LIST[i][j];
+        for &attack in &KNIGHT_ATTACK_LIST[i] {
+            masks[i] |= attack;
         }
     }
     masks

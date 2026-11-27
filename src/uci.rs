@@ -4,7 +4,7 @@ use vampirc_uci::{UciFen, UciMessage, UciMove, UciSearchControl, UciSquare, UciT
 
 use crate::{
     board::{Board, PieceKind},
-    constants::{self, intersects, SQUARE_NAME},
+    constants::{self, SQUARE_NAME, intersects},
     fen,
     move_representation::Move,
 };
@@ -58,7 +58,7 @@ impl UciState {
                     time_control,
                     search_control,
                 } => self.go(time_control, search_control, output),
-                UciMessage::Unknown(_, _) => {},
+                UciMessage::Unknown(_, _) => {}
                 _ => {}
             }
         }
