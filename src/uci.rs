@@ -138,8 +138,8 @@ impl UciState {
         };
 
         // Iterative deepening: search even depths while we have time
-        let mut best_result = board.best_move(6);
         let start = time::get_time();
+        let mut best_result = board.best_move(6);
         for depth in (8..=10).step_by(2) {
             let elapsed_ms = (time::get_time() - start).num_milliseconds();
             // Stop if we've used more than 10% of the budget;
