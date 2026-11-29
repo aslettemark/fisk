@@ -1,7 +1,7 @@
 use fisk::board::Board;
 
-fn count_nodes(board: &Board, depth: i32) -> u32 {
-    if depth == 0 {
+fn count_nodes(board: &Board, depth: i32) -> u64 {
+    if depth == 0 || board.bitboard.white_king == 0 || board.bitboard.black_king == 0 {
         return 1;
     }
     let mut n = 1;
@@ -11,8 +11,8 @@ fn count_nodes(board: &Board, depth: i32) -> u32 {
     n
 }
 
-fn count_nodes_iterator(board: &Board, depth: i32) -> u32 {
-    if depth == 0 {
+fn count_nodes_iterator(board: &Board, depth: i32) -> u64 {
+    if depth == 0 || board.bitboard.white_king == 0 || board.bitboard.black_king == 0 {
         return 1;
     }
     let mut n = 1;
@@ -57,14 +57,14 @@ fn bench_movegen_single(
     name: &str,
     board: &Board,
     depth: i32,
-    count_fn: fn(&Board, i32) -> u32,
+    count_fn: fn(&Board, i32) -> u64,
 ) -> u64 {
     let t1 = time::get_time();
     let nodes = count_fn(board, depth);
     let t2 = time::get_time();
     let ms = (t2 - t1).num_milliseconds();
     println!("  {:<12} {:>12} nodes  {:>6}ms", name, nodes, ms);
-    nodes as u64
+    nodes
 }
 
 const BENCH_POSITIONS: &[(&str, &str)] = &[
@@ -115,5 +115,34 @@ pub fn bench_search(depth: i32, starting_board: Option<&str>) {
             "  {:<12} {:>12} nodes  {:>6}ms",
             "TOTAL", total_nodes, total_ms
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fisk::move_representation::Move;
+
+    #[test]
+    fn movegen_bench_stops_when_either_king_is_captured() {
+        let white = Board::from_fen("r2k3r/8/2N5/8/8/8/8/R3K2R w KQ - 0 1").unwrap();
+        let black_king_captured = white.make_move(&Move::new(42, 59, true, 0));
+        let white_to_move = black_king_captured.make_move(&Move::new(56, 57, false, 0));
+
+        let black = Board::from_fen("r3k2r/8/8/8/8/8/2n5/R2K3R b kq - 0 1").unwrap();
+        let white_king_captured = black.make_move(&Move::new(10, 3, true, 0));
+        let black_to_move = white_king_captured.make_move(&Move::new(0, 1, false, 0));
+
+        for board in [
+            black_king_captured,
+            white_to_move,
+            white_king_captured,
+            black_to_move,
+        ] {
+            for depth in [1, 7] {
+                assert_eq!(count_nodes(&board, depth), 1);
+                assert_eq!(count_nodes_iterator(&board, depth), 1);
+            }
+        }
     }
 }
